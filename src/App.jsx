@@ -6,6 +6,7 @@ import Demo from "./components/Demo";
 import Pipeline from "./components/Pipeline";
 import VectorDb from "./components/VectorDb";
 import Recap from "./components/Recap";
+import Questions from "./components/Questions";
 import { REPO_URL } from "./components/Common";
 
 const NAV_LINKS = [
@@ -14,6 +15,7 @@ const NAV_LINKS = [
   ["#pipeline", "Pipeline"],
   ["#vectordb", "Vector DB"],
   ["#recap", "Takeaway"],
+  ["#qa", "Q&A"],
 ];
 
 export default function App() {
@@ -41,6 +43,7 @@ export default function App() {
         <Pipeline data={data} selected={selected} onSelect={setSelected} />
         <VectorDb data={data} selected={selected} onSelect={setSelected} />
         <Recap data={data} />
+        <Questions />
       </main>
 
       <footer className="footer">
