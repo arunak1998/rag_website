@@ -56,7 +56,7 @@ export default function Questions() {
   return (
     <section id="qa" className="section">
       <SectionHeader
-        num="06"
+        num="07"
         label="Interview prep"
         title={`${QUESTIONS.length} RAG questions, answered`}
         text="The 10 questions from the reel plus the ones interviewers ask most. Each row has a quick answer; click it for the full explanation."
