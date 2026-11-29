@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/eval", "destination": "/eval.html" },
+    { "source": "/eval/", "destination": "/eval.html" }
+  ]
+}
