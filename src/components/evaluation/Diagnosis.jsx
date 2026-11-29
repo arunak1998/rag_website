@@ -1,5 +1,4 @@
-import { CulpritChip, EvalStep, VerdictBadge } from "./common";
-import { FIXES } from "../../data/evalGuide";
+import { CulpritChip, VerdictBadge } from "./common";
 
 function DecisionFlow({ k }) {
   return (
@@ -9,7 +8,7 @@ function DecisionFlow({ k }) {
         <div className="branch b-no">
           <span className="branch-label">No</span>
           <strong>Retrieval-side culprit</strong>
-          <p>Investigate in order: EXTRACT → EMBED → RETRIEVE.</p>
+          <p>Check in order: extraction → chunking → retrieval.</p>
         </div>
         <div className="branch b-yes">
           <span className="branch-label">Yes</span>
@@ -20,33 +19,6 @@ function DecisionFlow({ k }) {
       <div className="decision-oracle">
         <strong>Oracle test</strong>: give the LLM <em>only</em> the correct chunk. A right answer proves the LLM is
         fine and the problem is upstream.
-      </div>
-    </div>
-  );
-}
-
-function HealthChecks({ health }) {
-  return (
-    <div className="health">
-      <div className="health-card bad">
-        <span className="health-suspect">Suspect 1 · Extraction</span>
-        <strong>
-          {health.header_footer_chunks} of {health.chunks} chunks contain page headers or footers
-        </strong>
-        <p>
-          {health.junk_only_chunks} chunks are <em>only</em> junk, e.g.{" "}
-          <code>{health.junk_example.split("\n")[0]}</code>. {health.displaced_link_chunks} chunks have hyperlinked
-          words pulled out of their sentences.
-        </p>
-      </div>
-      <div className="health-card good">
-        <span className="health-suspect">Suspect 2 · Embedding</span>
-        <strong>No chunk is truncated</strong>
-        <p>
-          Longest chunk: {health.max_chunk_chars} characters ≈ {health.max_chunk_tokens_est} tokens, well under the
-          embedding model's {health.embedding_max_tokens.toLocaleString()}-token limit (estimated at ~4 characters per
-          token).
-        </p>
       </div>
     </div>
   );
@@ -86,15 +58,23 @@ function ResultRow({ row }) {
   );
 }
 
-export default function EndToEndEval({ evalData }) {
-  const { end_to_end: e2e, rows, golden_size, health, k } = evalData;
+export default function Diagnosis({ evalData }) {
+  const { end_to_end: e2e, rows, golden_size, k } = evalData;
   const problems = e2e.culprit_retrieval + e2e.culprit_llm;
 
   return (
-    <EvalStep num="3" title="End-to-end: find the culprit" question="When an answer is wrong, which suspect did it?">
+    <section id="culprit" className="eval-step">
+      <header className="eval-step-head">
+        <span className="eval-step-num">5</span>
+        <div className="eval-step-title">
+          <span className="eval-step-flow">all steps together</span>
+          <h2>Find the culprit</h2>
+          <p className="eval-step-q">When an answer is wrong, which step caused it?</p>
+        </div>
+      </header>
+
       <p className="eval-text">
-        This is the investigation from the reel. Combine the two evaluations above for every question and follow
-        the evidence:
+        Combine the retrieval and generation results for every golden question and follow the evidence:
       </p>
       <DecisionFlow k={k} />
 
@@ -108,26 +88,12 @@ export default function EndToEndEval({ evalData }) {
         </div>
       </div>
 
-      <div className="block-title">All {golden_size} questions (tap a row for the evidence)</div>
+      <span className="block-title">All {golden_size} questions (tap a row for the evidence)</span>
       <div className="e2e-list">
         {rows.map((row) => (
           <ResultRow key={row.id} row={row} />
         ))}
       </div>
-
-      <h4 className="eval-subhead">Checking suspects 1 and 2 on our data</h4>
-      <HealthChecks health={health} />
-
-      <h4 className="eval-subhead">What we'd fix next, based on this evidence</h4>
-      <ol className="fixes-list">
-        {FIXES.map((f) => (
-          <li key={f.finding}>
-            <span className="fix-suspect">{f.suspect}</span>
-            <p>{f.finding}</p>
-            <p className="fix-action">→ {f.fix}</p>
-          </li>
-        ))}
-      </ol>
-    </EvalStep>
+    </section>
   );
 }

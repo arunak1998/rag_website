@@ -25,17 +25,25 @@
   "culprit_retrieval": 3,
   "culprit_llm": 1
  },
- "health": {
+ "extraction": {
   "chunks": 108,
   "header_footer_chunks": 44,
   "junk_only_chunks": 6,
   "junk_example": "10/23/26, 11:09 AM Terms of Use | Instagram Help Center\nhttps://help.instagram.com/581066165581870 11/13",
   "displaced_link_chunks": 31,
-  "displaced_example": "oping and improving AI at Meta\nWhy and how we process your information:\nDevelop and improve  for Meta Products and for third parties.AI at Meta\nInformation categories we use (see ' ' f",
-  "max_chunk_chars": 999,
-  "avg_chunk_chars": 815,
-  "max_chunk_tokens_est": 249,
-  "embedding_max_tokens": 2048
+  "displaced_example": "oping and improving AI at Meta\nWhy and how we process your information:\nDevelop and improve  for Meta Products and for third parties.AI at Meta\nInformation categories we use (see ' ' f"
+ },
+ "chunking": {
+  "chunks": 108,
+  "min_chars": 104,
+  "avg_chars": 815,
+  "max_chars": 999,
+  "max_tokens_est": 249,
+  "embedding_max_tokens": 2048,
+  "tiny_chunks": 13,
+  "mid_sentence_ends": 78,
+  "evidence_intact": 12,
+  "evidence_total": 12
  },
  "rows": [
   {
@@ -259,13 +267,13 @@
     "faithfulness": "faithful",
     "relevancy": "relevant",
     "correctness": "partly",
-    "reason": "The model correctly identifies the 90-day backup period and exceptions, but fails to mention the initial 30-day window for the deletion process to begin as noted in the reference."
+    "reason": "The model accurately reflects the provided context, but the context itself contradicts the reference answer regarding the 30-day initiation period."
    },
    "verdict": "partial",
    "culprit": "retrieval",
    "note": "Correct chunk ranked #5, outside the top 4: rerank or raise K.",
    "oracle": {
-    "answer": "After you request to delete your content, the deletion process will automatically begin no more than 30 days after your request. It may take up to 90 days to delete content after the deletion process begins. Additionally, after the content is deleted, it may take up to another 90 days to remove it from backups and disaster recovery systems.",
+    "answer": "After you request to delete your content, the deletion process will begin no more than 30 days after your request. Once that process begins, it may take up to 90 days to delete the content. Additionally, after the content is deleted, it may take up to another 90 days to remove it from backups and disaster recovery systems.",
     "correctness": "correct"
    }
   },
@@ -429,12 +437,12 @@
      "correct": false
     }
    ],
-   "answer": "Instagram is funded by businesses and organizations that pay to show ads on and off Meta Company Products. Instead of paying to use the service, you acknowledge that Instagram can show you these ads, which are made more relevant to you by using your personal data, such as information about your activity and interests.",
+   "answer": "Instagram is funded by showing you ads that businesses and organizations pay to promote on and off Meta Company Products. They use your personal data, such as information about your activity and interests, to show you ads that are more relevant to you.",
    "judge": {
     "faithfulness": "faithful",
     "relevancy": "relevant",
     "correctness": "correct",
-    "reason": "The answer accurately summarizes the funding model described in the context and aligns perfectly with the reference answer."
+    "reason": "The model accurately summarizes the funding mechanism described in the context and aligns perfectly with the reference answer."
    },
    "verdict": "pass",
    "culprit": null,
@@ -599,7 +607,7 @@
     "faithfulness": "faithful",
     "relevancy": "relevant",
     "correctness": "incorrect",
-    "reason": "The model correctly identified that the provided context does not contain the answer, even though the reference answer suggests the information exists elsewhere."
+    "reason": "The model correctly identified that the provided text does not contain the answer, but the reference answer suggests the information exists elsewhere."
    },
    "verdict": "fail",
    "culprit": "retrieval",
@@ -657,7 +665,7 @@
     "faithfulness": "faithful",
     "relevancy": "relevant",
     "correctness": "correct",
-    "reason": "The model accurately confirms the fact stated in the provided context."
+    "reason": "The model accurately confirms the fact stated in the context and matches the reference answer."
    },
    "verdict": "pass",
    "culprit": null,

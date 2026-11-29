@@ -36,3 +36,16 @@ uv run export_demo_data.py
 
 Copy the generated `demo.json` into `src/data/` here, then review `src/data/verdicts.js`.
 The verdict text is hand-written for the recorded answers.
+
+## Evaluation page (`/eval`)
+
+The **Evaluation** tab opens `/eval`: a step-by-step evaluation of the backend RAG
+(extraction → chunking → retrieval → generation → find the culprit) with real results.
+Its data is `src/data/eval.json`, written by the backend's `evaluate.py`:
+
+```bash
+uv run evaluate.py
+```
+
+Then review `src/data/evalGuide.js`: the "Fix" notes quote specific results.
+`vercel.json` serves the app for `/eval` so the link works when opened directly.

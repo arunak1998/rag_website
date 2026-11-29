@@ -1,24 +1,9 @@
-// Small pieces shared by the evaluation parts.
+// Small pieces shared by the evaluation page.
 
 export const pct = (value) => `${Math.round(value * 100)}%`;
 
-// "retrieval" or "llm": whichever caused more of the failures.
+// "retrieval" or "the LLM": whichever caused more of the failures.
 export const mainCulprit = (e2e) => (e2e.culprit_retrieval >= e2e.culprit_llm ? "retrieval" : "the LLM");
-
-export function EvalStep({ num, title, question, children }) {
-  return (
-    <div className="eval-step">
-      <div className="eval-step-head">
-        <span className="eval-step-num">{num}</span>
-        <div>
-          <h3>{title}</h3>
-          <p className="eval-step-q">{question}</p>
-        </div>
-      </div>
-      {children}
-    </div>
-  );
-}
 
 export function Metric({ name, value, explain }) {
   return (
@@ -28,6 +13,11 @@ export function Metric({ name, value, explain }) {
       <span className="metric-explain">{explain}</span>
     </div>
   );
+}
+
+// Status of one step: "good", "warn" or "bad", with a short label.
+export function StatusPill({ status }) {
+  return <span className={`status-pill s-${status.tone}`}>{status.label}</span>;
 }
 
 const VERDICT_LABELS = { pass: "Pass", partial: "Partial", fail: "Fail" };
