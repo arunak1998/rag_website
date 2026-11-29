@@ -149,6 +149,7 @@ export default function EvalPage() {
         <a className="btn follow" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
           Follow on Instagram
         </a>
+        <a className="home-link" href="/">← RAG, explained: see the full RAG demo</a>
       </footer>
     </>
   );

@@ -31,9 +31,13 @@ export default function App() {
             <a key={href} href={href}>{label}</a>
           ))}
         </div>
-        <a className="btn small-btn" href={REPO_URL} target="_blank" rel="noreferrer">
-          View code on GitHub ↗
-        </a>
+        {/* Always visible, also on phones where the section links are hidden */}
+        <div className="nav-actions">
+          <a className="btn small-btn eval-tab" href="/eval">Evaluation</a>
+          <a className="btn small-btn" href={REPO_URL} target="_blank" rel="noreferrer">
+            <span><span className="hide-mobile">View code on </span>GitHub ↗</span>
+          </a>
+        </div>
       </nav>
 
       <main id="top">
